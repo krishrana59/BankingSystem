@@ -1,0 +1,111 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+class Bank {
+    string name;
+    int ac_no;
+    string ac_type;
+    double balance;
+
+public:
+    bool assign();                // open account
+    void deposit(double amount);
+    void withdraw(double amount);
+    void display() const;
+};
+
+bool Bank::assign() {
+    cout << "You have to pay 500 TK to open your account.\n"
+         << "You have to keep at least 500 TK to keep your account active.\n"
+         << "Would you like to open an account?\n"
+         << "If YES press 1\n"
+         << "If NO  press 0 : ";
+
+    int test;
+    cin >> test;
+
+    if (test == 1) {
+        balance = 500; // initial required amount
+        cout << "Enter name, account number & account type:\n";
+        cin.ignore(); // clear newline from buffer
+
+        cout << "Name: ";
+        getline(cin, name);
+
+        cout << "Account number: ";
+        cin >> ac_no;
+        cin.ignore();
+
+        cout << "Account type: ";
+        getline(cin, ac_type);
+
+        return true;
+    }
+
+    // If test == 0, no account created
+    return false;
+}
+
+void Bank::deposit(double amount) {
+    if (amount <= 0) {
+        cout << "Deposit amount must be positive.\n";
+        return;
+    }
+    balance += amount;
+}
+
+void Bank::withdraw(double amount) {
+    if (amount <= 0) {
+        cout << "Withdrawal amount must be positive.\n";
+        return;
+    }
+
+    if (balance - amount < 500) {
+        cout << "Sorry, your balance is not sufficient to withdraw " << amount << " TK.\n"
+             << "You must keep at least 500 TK to keep your account active.\n";
+    } else {
+        balance -= amount;
+        cout << "Withdrawal successful.\n";
+    }
+}
+
+void Bank::display() const {
+    cout << setw(12) << "Name"
+         << setw(20) << "Account type"
+         << setw(12) << "Balance" << endl;
+
+    cout << setw(12) << name
+         << setw(20) << ac_type
+         << setw(12) << balance << endl;
+}
+
+int main() {
+    Bank account;
+
+    if (account.assign()) {
+        cout << "\nWould you like to deposit?\n"
+             << "If NO  enter 0\n"
+             << "If YES enter deposit amount: ";
+        double dp;
+        cin >> dp;
+        if (dp != 0)
+            account.deposit(dp);
+
+        cout << "\nWould you like to withdraw?\n"
+             << "If NO  enter 0\n"
+             << "If YES enter withdrawal amount: ";
+        double wd;
+        cin >> wd;
+        if (wd != 0)
+            account.withdraw(wd);
+
+        cout << "\nAccount details:\n\n";
+        account.display();
+    } else {
+        cout << "Thank you, see you again.\n";
+    }
+
+    return 0;
+}
